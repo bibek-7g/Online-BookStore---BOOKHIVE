@@ -1,0 +1,55 @@
+<!-- cart.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Books</title>
+  <link rel="stylesheet" href="/css/books.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+  <header>
+    <h1> BookHive </h1>
+    <nav class="navigation">
+      <a href="index.html">Home</a>
+      <a href="books.html">Book</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="book-header">
+      <h2>All Books</h1>
+        <label for="category">Category:</label>
+        <select id="category-select" onchange="handleCategoryChange()">
+          <option value="">Select Category </option>
+          <option value="Fiction">Fiction</option>
+          <option value="Education">Education</option>
+          <option value="Comics">Comics</option>
+          <option value="Biography">Biography</option>
+        </select>
+    </section>
+    <section class="book">
+      <div class="book-container" id="book-list"> </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2023 BookHive. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/bibek.gaihre.7583"><i class="fab fa-facebook"></i></a>
+        <a href="https://x.com/Bz_Code_Credit"><i class="fab fa-x"></i></a>
+        <a href="https://www.linkedin.com/in/bibek-gaihre-91a611339/"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/javascript/index.js">
+  </script>
+  <script type="module" src="./javascript/books.js">
+   </script>
+</body>
+
+</html>

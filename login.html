@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="./css/form.css">
+</head>
+
+<body>
+ 
+    <div class="form-container">
+        <form class="form" id="login" onsubmit="return validateForm()" action="./index.html">
+            <h1>Login</h1>
+
+            <input type="email" placeholder="Email" id="email"><br>
+            <span class="error" id="emailError"></span><br>
+
+            <input type="password" placeholder="Password" id="password"><br>
+            <span class="error" id="passwordError"></span><br><br>
+
+            <a href="#">Forget Password?</a><br><br>
+
+            <button type="submit">Login</button><br><br>
+
+            Don't have an account ? <a href="./signup.html">signup</a><br>
+
+            <div class="divider"><span>Or</span></div>
+
+            <button type="button" class="btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook logo">
+                Login with Facebook
+            </button>
+            <button type="button" class="btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google logo">
+                Login with Google
+            </button>
+        </form>
+    </div>
+    <script>
+        function validateForm() {
+            var email = document.getElementById("email").value.trim();
+            var password = document.getElementById("password").value.trim();
+
+            var emailError = document.getElementById("emailError");
+            var passwordError = document.getElementById("passwordError");
+
+            var storedEmail = localStorage.getItem('userEmail');
+            var storedPassword = localStorage.getItem('userPassword');
+
+            emailError.textContent = "";
+            passwordError.textContent = "";
+
+            if (email === "") {
+                emailError.textContent = "Email is required.";
+                return false;
+            } else if (password === "") {
+                passwordError.textContent = "Password is required.";
+                return false;
+            } else if (email != storedEmail) {
+                emailError.textContent = "Email not found.";
+                return false;
+            } else if (password != storedPassword) {
+                passwordError.textContent = "Incorrect passwowrd.";
+                return false;
+            }
+
+            alert("Login successful");
+            localStorage.setItem("isLoggedIn", "true");
+
+            return true;
+
+        }
+    </script>
+</body>
+
+</html>
